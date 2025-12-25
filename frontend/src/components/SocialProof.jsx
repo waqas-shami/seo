@@ -1,9 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Star } from 'lucide-react';
-import { testimonials } from '../mockData';
+import { testimonials as mockTestimonials } from '../mockData';
+import { getTestimonials } from '../services/api';
 import { Card, CardContent } from './ui/card';
 
 const SocialProof = () => {
+  const [testimonials, setTestimonials] = useState(mockTestimonials);
+
+  useEffect(() => {
+    const fetchTestimonials = async () => {
+      const data = await getTestimonials();
+      if (data && data.length > 0) {
+        setTestimonials(data);
+      }
+    };
+    fetchTestimonials();
+  }, []);
+
   return (
     <section className="py-20 bg-slate-50 dark:bg-slate-900/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
