@@ -1,10 +1,23 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { TrendingUp, Calendar, ArrowUpRight } from 'lucide-react';
-import { portfolioItems } from '../mockData';
+import { portfolioItems as mockPortfolioItems } from '../mockData';
+import { getPortfolio } from '../services/api';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 
 const Portfolio = () => {
+  const [portfolioItems, setPortfolioItems] = useState(mockPortfolioItems);
+
+  useEffect(() => {
+    const fetchPortfolio = async () => {
+      const data = await getPortfolio();
+      if (data && data.length > 0) {
+        setPortfolioItems(data);
+      }
+    };
+    fetchPortfolio();
+  }, []);
+
   return (
     <section id="portfolio" className="py-20 bg-slate-50 dark:bg-slate-900/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
