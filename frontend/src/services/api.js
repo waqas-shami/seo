@@ -1,1 +1,59 @@
-import axios from 'axios';\n\nconst BACKEND_URL = process.env.REACT_APP_BACKEND_URL;\nconst API_URL = `${BACKEND_URL}/api`;\n\n// Contact Form Submission\nexport const submitContact = async (contactData) => {\n  try {\n    const response = await axios.post(`${API_URL}/contact`, contactData);\n    return response.data;\n  } catch (error) {\n    console.error('Error submitting contact:', error);\n    throw error;\n  }\n};\n\n// Lead Capture\nexport const submitLead = async (leadData) => {\n  try {\n    const response = await axios.post(`${API_URL}/leads`, leadData);\n    return response.data;\n  } catch (error) {\n    console.error('Error submitting lead:', error);\n    throw error;\n  }\n};\n\n// Get Testimonials\nexport const getTestimonials = async (limit = 10) => {\n  try {\n    const response = await axios.get(`${API_URL}/testimonials`, {\n      params: { limit }\n    });\n    return response.data;\n  } catch (error) {\n    console.error('Error fetching testimonials:', error);\n    return [];\n  }\n};\n\n// Get Portfolio Items\nexport const getPortfolio = async (limit = 10) => {\n  try {\n    const response = await axios.get(`${API_URL}/portfolio`, {\n      params: { limit }\n    });\n    return response.data;\n  } catch (error) {\n    console.error('Error fetching portfolio:', error);\n    return [];\n  }\n};\n\nexport default {\n  submitContact,\n  submitLead,\n  getTestimonials,\n  getPortfolio\n};\n
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API_URL = `${BACKEND_URL}/api`;
+
+// Contact Form Submission
+export const submitContact = async (contactData) => {
+  try {
+    const response = await axios.post(`${API_URL}/contact`, contactData);
+    return response.data;
+  } catch (error) {
+    console.error('Error submitting contact:', error);
+    throw error;
+  }
+};
+
+// Lead Capture
+export const submitLead = async (leadData) => {
+  try {
+    const response = await axios.post(`${API_URL}/leads`, leadData);
+    return response.data;
+  } catch (error) {
+    console.error('Error submitting lead:', error);
+    throw error;
+  }
+};
+
+// Get Testimonials
+export const getTestimonials = async (limit = 10) => {
+  try {
+    const response = await axios.get(`${API_URL}/testimonials`, {
+      params: { limit }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching testimonials:', error);
+    return [];
+  }
+};
+
+// Get Portfolio Items
+export const getPortfolio = async (limit = 10) => {
+  try {
+    const response = await axios.get(`${API_URL}/portfolio`, {
+      params: { limit }
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching portfolio:', error);
+    return [];
+  }
+};
+
+export default {
+  submitContact,
+  submitLead,
+  getTestimonials,
+  getPortfolio
+};
