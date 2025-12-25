@@ -4,6 +4,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { useToast } from '../hooks/use-toast';
+import { submitContact } from '../services/api';
 
 const Footer = () => {
   const { toast } = useToast();
